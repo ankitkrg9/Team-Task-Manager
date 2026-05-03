@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <h1>Team Task Manager</h1>
+    </header>
+
+    <main>
+      <section id="auth-section" class="card">
+        <div class="tabs">
+          <button id="loginTab" class="tab active">Login</button>
+          <button id="signupTab" class="tab">Signup</button>
+        </div>
+
+        <form id="loginForm" class="form">
+          <label>Email<input type="email" id="loginEmail" required /></label>
+          <label>Password<input type="password" id="loginPassword" required /></label>
+          <button type="submit" class="primary">Login</button>
+          <p class="hint">Use admin@team.com / Admin@123 for the seeded admin.</p>
+        </form>
+
+        <form id="signupForm" class="form hidden">
+          <label>Name<input type="text" id="signupName" required /></label>
+          <label>Email<input type="email" id="signupEmail" required /></label>
+          <label>Password<input type="password" id="signupPassword" required /></label>
+          <button type="submit" class="primary">Signup</button>
+        </form>
+      </section>
+
+      <section id="dashboardSection" class="hidden">
+        <div class="toolbar">
+          <div>
+            <h2>Dashboard</h2>
+            <p id="userBadge"></p>
+          </div>
+          <button id="logoutBtn" class="secondary">Logout</button>
+        </div>
+
+        <div id="statsGrid" class="stats-grid">
+          <div class="stat-card" id="projectStatCard"><strong id="projectCount">0</strong><span>Projects</span></div>
+          <div class="stat-card"><strong id="todoCount">0</strong><span>Todo</span></div>
+          <div class="stat-card"><strong id="inProgressCount">0</strong><span>In Progress</span></div>
+          <div class="stat-card"><strong id="doneCount">0</strong><span>Done</span></div>
+        </div>
+
+        <div id="overdueSection" class="card hidden">
+          <h3>Overdue Tasks</h3>
+          <ul id="overdueList"></ul>
+        </div>
+
+        <div id="memberProgressSection" class="card hidden">
+          <h3>Member Progress</h3>
+          <ul id="memberProgressList"></ul>
+        </div>
+
+        <div class="card split-grid">
+          <div id="projectsSection">
+            <h3>Projects</h3>
+            <select id="projectSelect"></select>
+            <div id="projectDetails"></div>
+          </div>
+          <div>
+            <h3>Tasks</h3>
+            <select id="projectFilter" class="hidden"></select>
+            <ul id="taskList" class="list"></ul>
+          </div>
+        </div>
+
+        <div class="card split-grid">
+          <div id="projectCreationSection">
+            <h3>Create Project</h3>
+            <form id="projectForm" class="form">
+              <label>Name<input type="text" id="projectName" required /></label>
+              <label>Description<textarea id="projectDescription"></textarea></label>
+              <label>Due Date<input type="date" id="projectDueDate" /></label>
+              <button type="submit" class="primary">Create Project</button>
+            </form>
+          </div>
+          <div id="taskCreationSection">
+            <h3>Create Task</h3>
+            <form id="taskForm" class="form">
+              <label>Title<input type="text" id="taskTitle" required /></label>
+              <label>Description<textarea id="taskDescription"></textarea></label>
+              <label>Project<select id="taskProject" required></select></label>
+              <label>Assignee Email<input type="email" id="taskAssignee" /></label>
+              <label>Priority<select id="taskPriority"><option>Medium</option><option>Low</option><option>High</option></select></label>
+              <label>Due Date<input type="date" id="taskDueDate" /></label>
+              <button type="submit" class="primary">Create Task</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
