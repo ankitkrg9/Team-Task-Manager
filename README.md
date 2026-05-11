@@ -54,3 +54,6 @@ Railway setup:
 - Role-based guards protect project and task APIs.
 - Members only access their assigned projects and tasks.
 - Admins can create projects and add members.
+
+## Live
+- https://team-task-manager-ftm7.onrender.com/
